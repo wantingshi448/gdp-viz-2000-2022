@@ -2,23 +2,28 @@ import pandas as pd
 import matplotlib.pyplot as plt
 from typing import Iterable, Optional
 
+
 def plot_countries(
     df_tidy: pd.DataFrame,
     countries: Optional[Iterable[str]] = None,
     title: str = "GDP (constant 2015 US$)",
     save_path: Optional[str] = None,
     show: bool = False,
-    unit: str = "raw",  # "raw" | "billion" | "trillion"
+    unit: str = "raw",
     logy: bool = False,
-    normalize_base_year: Optional[int] = None,  # e.g., 2000 -> index to 100
+    normalize_base_year: Optional[int] = None,
 ) -> None:
     """
     Plot GDP lines from tidy df(country, year, value).
     - unit: scale y values for readability
     - logy: use log scale on y-axis
-    - normalize_base_year: divide each country's series by its value at that year and *100
+    - normalize_base_year: divide each country's series by its value
+      at that year and *100
     """
-    data = df_tidy if countries is None else df_tidy[df_tidy["country"].isin(countries)].copy()
+    data = (
+        df_tidy if countries is None
+        else df_tidy[df_tidy["country"].isin(countries)].copy()
+    )
 
     # 单位换算
     scale = 1.0
@@ -30,7 +35,7 @@ def plot_countries(
         scale = 1e-12
         y_label = "GDP (trillion, 2015 US$)"
 
-    # 归一化（相对指数）
+    # 归一化 (相对指数)
     if normalize_base_year is not None:
         normed = []
         for c in sorted(data["country"].unique()):
