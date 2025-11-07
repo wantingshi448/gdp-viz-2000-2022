@@ -8,3 +8,5 @@ __pycache__/
 data/
 # 备份文件
 *.bak
+# Ignore CSV files
+*.csv
