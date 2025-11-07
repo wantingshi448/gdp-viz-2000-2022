@@ -1,5 +1,6 @@
 from pandas_datareader import wb
 import pandas as pd
+
 DISPLAY_ALIASES = {
     "United States": "USA",
     "United Kingdom": "UK",
@@ -9,16 +10,16 @@ DISPLAY_ALIASES = {
     "Germany": "Germany",
     "Switzerland": "Switzerland",
 }
+
 WB_ISO2 = ["US", "GB", "BR", "JP", "CN", "DE", "CH"]
 
 
 def fetch_worldbank_gdp(
-        series_code: str = "NY.GDP.MKTP.KD",
-        start: int = 2000,
-        end: int = 2022
+    series_code: str = "NY.GDP.MKTP.KD",
+    start: int = 2000,
+    end: int = 2022
 ) -> pd.DataFrame:
     """
-
     Fetch GDP data from World Bank via pandas-datareader.
     Returns tidy DataFrame with columns: country, year, value.
     """
@@ -35,4 +36,5 @@ def fetch_worldbank_gdp(
     df = df[["country", "year", "value"]].sort_values(
         ["country", "year"]
     ).reset_index(drop=True)
+    assert isinstance(df, pd.DataFrame)
     return df
